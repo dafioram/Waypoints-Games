@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PC Game Support List — Waypoints Games</title>
+<link rel="stylesheet" href="../../assets/page.css" />
+<script type="application/json" id="page-meta">
+{
+  "title": "PC Game Support List",
+  "description": "Personal PCGamingWiki-style reference of startup fixes, launcher quirks, patches, and compatibility workarounds for getting PC games running.",
+  "tags": ["pc", "reference", "troubleshooting"],
+  "date": "2026-12-05"
+}
+</script>
+<style>
+  :root {
+    --bg: #0f1318;
+    --surface: #161c24;
+    --surface-alt: #1d2530;
+    --border: #2a3441;
+    --text: #e6edf3;
+    --muted: #9aa7b8;
+    --accent: #e5534b;
+    --accent-dim: rgba(229, 83, 75, 0.16);
+    --teal: #3fb9a8;
+    --teal-dim: rgba(63, 185, 168, 0.16);
+    --gold: #d4af37;
+    --gold-dim: rgba(212, 175, 55, 0.16);
+    --blue: #58a6ff;
+    --blue-dim: rgba(88, 166, 255, 0.16);
+    --radius: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  header.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .subtitle {
+    margin: 0 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex: 1 1 320px;
+  }
+
+  .pill {
+    background: var(--surface-alt);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.83rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .pill:hover {
+    color: var(--text);
+    border-color: var(--teal);
+  }
+
+  .pill.active {
+    background: var(--teal-dim);
+    border-color: var(--teal);
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .search-input {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.42rem 0.75rem;
+    font-size: 0.88rem;
+    font-family: inherit;
+    min-width: 220px;
+    flex: 0 1 290px;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--teal);
+  }
+
+  .result-count {
+    width: 100%;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+  }
+
+  nav.toc a {
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+  }
+
+  nav.toc a.toc-section {
+    color: var(--teal);
+    border-color: var(--teal);
+    background: var(--teal-dim);
+    font-weight: 600;
+  }
+
+  nav.toc a:hover {
+    color: var(--text);
+    border-color: var(--teal);
+  }
+
+  section.group-section {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--text);
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  article.game-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .entry-head h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .tag {
+    font-size: 0.74rem;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .tag.store {
+    background: var(--blue-dim);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .tag.launcher {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: #f08a84;
+  }
+
+  .tag.crash {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: #f08a84;
+  }
+
+  .tag.graphics {
+    background: var(--teal-dim);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .tag.input {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .tag.legacy {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .issue-block {
+    margin-bottom: 0.8rem;
+  }
+
+  .issue-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .issue-block h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    color: var(--gold);
+  }
+
+  .kv-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .kv-list dt {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .kv-list dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .kv-list dd strong {
+    color: var(--text);
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  .hidden-entry {
+    display: none;
+  }
+
+  .empty-state {
+    display: none;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 600px) {
+    .kv-list {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .kv-list dd {
+      margin-bottom: 0.45rem;
+    }
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      color: #000;
+    }
+    .kb-topbar, .filter-bar, nav.toc {
+      display: none !important;
+    }
+    article.game-entry {
+      background: #fff;
+      border-color: #ccc;
+      color: #000;
+      break-inside: avoid;
+    }
+    h1, .section-head h2, .entry-head h3, .issue-block h4, .kv-list dt, .kv-list dd strong {
+      color: #000;
+    }
+    .subtitle, .kv-list dd, .tag, code {
+      color: #333;
+      border-color: #bbb;
+      background: #f5f5f5;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="kb-topbar" href="../../index.html">← Waypoints Games</a>
+
+<main>
+  <header class="page-header">
+    <h1>PC Game Support List</h1>
+    <p class="subtitle">
+      Running reference of startup fixes, launcher quirks, patches, and compatibility workarounds for getting PC games up and running.
+    </p>
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Filter by issue type">
+        <button type="button" class="pill active" data-filter="all">All Issues</button>
+        <button type="button" class="pill" data-filter="launcher">Launcher / DRM</button>
+        <button type="button" class="pill" data-filter="crash">Startup Crash</button>
+        <button type="button" class="pill" data-filter="graphics">Graphics / FPS</button>
+        <button type="button" class="pill" data-filter="input">Input / Controller</button>
+        <button type="button" class="pill" data-filter="legacy">Legacy OS / Wrappers</button>
+      </div>
+      <input type="search" id="search" class="search-input" placeholder="Search game, error message, or fix..." aria-label="Search PC game support entries" />
+      <div class="result-count" id="result-count"></div>
+    </div>
+  </header>
+
+  <nav class="toc" id="toc" aria-label="Sections and entries">
+    <a class="toc-section" href="#general-issues">General Issues</a>
+    <a class="toc-section" href="#specific-games">Specific Games</a>
+  </nav>
+
+  <section class="group-section" id="general-issues" data-section aria-label="General Issues">
+    <div class="section-head">
+      <h2>General Issues</h2>
+    </div>
+    <div class="entries">
+      <article class="game-entry" id="gfwl-titles" data-entry data-cats="launcher crash legacy">
+        <div class="entry-head">
+          <h3>Games for Windows Live (GFWL) Titles</h3>
+          <div class="tags">
+            <span class="tag launcher">Launcher / DRM</span>
+            <span class="tag crash">Startup Crash</span>
+            <span class="tag legacy">Legacy OS / Wrappers</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>Game refuses to start or hangs on GFWL setup / sign-in</h4>
+          <dl class="kv-list">
+            <dt>Symptom</dt>
+            <dd>Older retail or unpatched Steam games that still require Games for Windows Live fail to launch, crash with missing <code>xlive.dll</code> errors, or stall during the legacy GFWL installer/sign-in prompt on Windows 10/11 and SteamOS/Proton.</dd>
+            <dt>Fix (Bypass — Single-Player)</dt>
+            <dd>Download <strong>XLiveless</strong> (an alternate <code>xlive.dll</code>) from PCGamingWiki and extract it into the game's executable directory to disable GFWL completely. On Steam Deck / Proton, if Steam hangs running the bundled setup, delete or replace <code>Gfwlivesetup.exe</code> in the game's support folder.</dd>
+            <dt>Fix (Keep GFWL / Achievements)</dt>
+            <dd>Install the archived GFWL redistributable + Windows Live ID Sign-In Assistant (available on PCGamingWiki) using <strong>Run as Administrator</strong> and <strong>Windows 7 compatibility mode</strong>. If sign-in fails, check that your Microsoft account password is 15 characters or fewer and that the Windows Xbox app is signed in.</dd>
+            <dt>Notes</dt>
+            <dd>GFWL saves are often tied to your local GFWL profile/registry—back up both the save folder and profile data before switching to XLiveless.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <div class="empty-state" data-empty>No matching general issues.</div>
+  </section>
+
+  <section class="group-section" id="specific-games" data-section aria-label="Specific Games">
+    <div class="section-head">
+      <h2>Specific Games</h2>
+    </div>
+    <div class="entries">
+      <article class="game-entry" id="dead-space-2008" data-entry data-cats="graphics input">
+        <div class="entry-head">
+          <h3>Dead Space (2008)</h3>
+          <div class="tags">
+            <span class="tag store">Steam</span>
+            <span class="tag store">EA App</span>
+            <span class="tag graphics">Graphics / FPS</span>
+            <span class="tag input">Input / Controller</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>30 FPS V-Sync lock, heavy mouse lag, and high-FPS physics bugs</h4>
+          <dl class="kv-list">
+            <dt>Symptom</dt>
+            <dd>Enabling in-game V-Sync caps the game at 30 FPS with severe input delay. Turning it off causes sluggish mouse acceleration, erratic ragdoll physics, and occasional blocked progression triggers (e.g., invisible walls/doors) at very high framerates.</dd>
+            <dt>Fix</dt>
+            <dd>Disable <strong>in-game V-Sync</strong>, then force V-Sync or cap the framerate (60–120 FPS) via your GPU control panel (NVIDIA Control Panel / AMD Adrenalin). Drop the community <strong>Dead Space Mouse Fix</strong> (<code>dinput8.dll</code>) from PCGamingWiki into the game folder for raw mouse input.</dd>
+            <dt>Notes</dt>
+            <dd>If sensitivity is still too low when maxed out, edit <code>%LOCALAPPDATA%\Electronic Arts\Dead Space\settings.txt</code> and raise <code>Control.MouseSensitivity</code> (e.g., to <code>2.00000000</code>). If a scripted door or cutscene fails to trigger, temporarily toggle in-game V-Sync on to pass the room.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="game-entry" id="dead-space-2" data-entry data-cats="crash graphics">
+        <div class="entry-head">
+          <h3>Dead Space 2</h3>
+          <div class="tags">
+            <span class="tag store">Steam</span>
+            <span class="tag store">EA App</span>
+            <span class="tag crash">Startup Crash</span>
+            <span class="tag graphics">Graphics / FPS</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>Immediate crash on startup on modern CPUs (&gt;10 logical cores)</h4>
+          <dl class="kv-list">
+            <dt>Symptom</dt>
+            <dd>The game crashes to desktop immediately on launch on CPUs with more than 10 logical processors/threads due to a hardcoded core-count limit in the executable.</dd>
+            <dt>Fix (Recommended)</dt>
+            <dd>Install <strong>MarkerPatch</strong> (drag-and-drop into the game directory from GitHub / PCGamingWiki). It resolves the &gt;10-core startup crash cleanly without crippling system-wide CPU threads, and also includes optional fixes for 30 FPS V-Sync, high-FPS physics, and corpse despawning.</dd>
+            <dt>Fix (Alternative)</dt>
+            <dd>Use the Windows ADK Compatibility Administrator to apply the <code>ProcessorCountLieForHybridCPU</code> shim to <code>deadspace2.exe</code>, or cap the framerate at 60 FPS via your GPU control panel / DXVK if you disable in-game V-Sync.</dd>
+            <dt>Notes</dt>
+            <dd>Avoid older custom <code>d3d9.dll</code> core-limit workarounds if you notice Isaac's model or textures flickering on Windows 11—<strong>MarkerPatch</strong> replaces those cleanly.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="game-entry" id="dead-space-3" data-entry data-cats="launcher">
+        <div class="entry-head">
+          <h3>Dead Space 3</h3>
+          <div class="tags">
+            <span class="tag store">Steam</span>
+            <span class="tag store">EA App</span>
+            <span class="tag launcher">Launcher / DRM</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>Game fails to launch from Steam</h4>
+          <dl class="kv-list">
+            <dt>Symptom</dt>
+            <dd>Launching the game through Steam fails to start and shows the error <code>A missing parameter is required</code>.</dd>
+            <dt>Fix</dt>
+            <dd>Open the <strong>EA App</strong> and sign in to your EA account first, then launch Dead Space 3 from Steam.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="game-entry" id="splinter-cell-2002" data-entry data-cats="graphics legacy">
+        <div class="entry-head">
+          <h3>Tom Clancy's Splinter Cell (2002)</h3>
+          <div class="tags">
+            <span class="tag store">Steam</span>
+            <span class="tag store">GOG</span>
+            <span class="tag graphics">Graphics / FPS</span>
+            <span class="tag legacy">Legacy OS / Wrappers</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>Missing shadows, broken lighting, and no native widescreen</h4>
+          <dl class="kv-list">
+            <dt>Symptom</dt>
+            <dd>On modern GPUs, dynamic buffer shadows fail to render properly (breaking stealth readability), and the game lacks native 16:9 / modern resolutions.</dd>
+            <dt>Fix</dt>
+            <dd>Install <strong>EnhancedSC</strong> (recommended all-in-one mod, which incorporates <strong>ThirteenAG's Widescreen Fix</strong> and shadow/rendering fixes) into the game directory. Alternatively, use <strong>dgVoodoo2</strong> to restore DirectX 8 buffer shadows, or switch to forced Projector Shadows in <code>SplinterCell.ini</code> as a lightweight fallback.</dd>
+            <dt>Notes</dt>
+            <dd>Cap the framerate at <strong>60 FPS</strong> to avoid physics glitches. The GOG Preservation Program release bundles DXWrapper, widescreen support, a 60 Hz cap, and the 3 bonus missions out of the box (the Steam version lacks the bonus missions).</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="game-entry" id="syberia-2002" data-entry data-cats="crash graphics legacy">
+        <div class="entry-head">
+          <h3>Syberia (2002)</h3>
+          <div class="tags">
+            <span class="tag store">Steam</span>
+            <span class="tag crash">Startup Crash</span>
+            <span class="tag graphics">Graphics / FPS</span>
+            <span class="tag legacy">Legacy OS / Wrappers</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>Game freezes when triggering dialogue cutscenes (wrong video path)</h4>
+          <dl class="kv-list">
+            <dt>Symptom</dt>
+            <dd>The English Steam release freezes when playing certain cutscenes—most notoriously when inserting the voice cylinder into the music box—because the engine looks for <code>Video\ANC2_HansAnnaB.syb</code> (missing a path separator) instead of looking inside the <code>Video\AN\</code> subfolder.</dd>
+            <dt>Fix</dt>
+            <dd>Open <code>steamapps\common\Syberia\Video\AN\</code>, copy the three video files (<code>c2_hansannab.syb</code>, <code>c5_hansanna.syb</code>, and <code>c10_hansanna.syb</code>) up one level into <code>steamapps\common\Syberia\Video\</code>, and rename each by adding <code>AN</code> to the start of the filename (<code>ANC2_HansAnnaB.syb</code>, <code>ANC5_HansAnnaB.syb</code>, <code>ANC10_HansAnnaB.syb</code>).</dd>
+          </dl>
+        </div>
+        <div class="issue-block">
+          <h4>Aspect ratio, scaling, and modern Windows compatibility</h4>
+          <dl class="kv-list">
+            <dt>Fix</dt>
+            <dd>For native Windows play, drop <strong>dgVoodoo2</strong> into the game directory to handle 4:3 aspect-ratio scaling (disable Anisotropic Filtering in dgVoodoo2; if graphical glitches persist, set <code>DeframerSize = 0</code> in <code>dgVoodoo.conf</code>). Alternatively, point <strong>ScummVM</strong> at the game files to bypass Windows DirectX quirks altogether.</dd>
+          </dl>
+        </div>
+      </article>
+
+
+      <article class="game-entry" id="unreal-tournament-2004" data-entry data-cats="crash graphics legacy">
+        <div class="entry-head">
+          <h3>Unreal Tournament 2004 (UT2004)</h3>
+          <div class="tags">
+            <span class="tag store">Retail / Disc</span>
+            <span class="tag store">GOG / Steam</span>
+            <span class="tag graphics">Graphics / FPS</span>
+            <span class="tag legacy">Legacy OS / Wrappers</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>Patching to the final version and running on modern systems</h4>
+          <dl class="kv-list">
+            <dt>Final Versions</dt>
+            <dd><strong>v3369</strong> is the final official Epic Games retail patch (also bundled with the ECE Bonus Pack and extra maps in the <strong>UT2004 Mega Pack</strong>). For modern OSes, the Epic-approved community successor is <strong>OldUnreal Patch 3374</strong> (feature-complete at Release Candidate 3).</dd>
+            <dt>Where to Download</dt>
+            <dd>Grab all patches and full-game installers from <strong>OldUnreal</strong> (<code>oldunreal.com/downloads/ut2004/</code> or <code>github.com/OldUnreal/UT2004Patches</code>). Classic v3369 / Mega Pack archives are also mirrored at <code>beyondunreal.com/main/ut2004/ut2004essential.php</code>.</dd>
+            <dt>Fix (Fresh Install)</dt>
+            <dd>Run the <strong>OldUnreal Full Game Installer</strong> (Windows, Linux, or macOS). It downloads the original UT2004 ECE image from the Internet Archive, extracts the game assets, and automatically applies the latest <strong>3374</strong> patch—adding native 64-bit x86/ARM64 binaries, widescreen/4K support, updated renderers (D3D11/OpenGL), SDL3 on Linux/macOS, and working community master servers.</dd>
+            <dt>Fix (Existing Install)</dt>
+            <dd>Update your existing install to official <strong>v3369</strong> + the <strong>Epic ECE Bonus Pack</strong> (or UT2004 Mega Pack) first, back up your <code>System</code> folder, then extract the <strong>OldUnreal 3374</strong> zip/tarball into your UT2004 directory. In <code>System/UT2004.ini</code> under <code>[Engine.GameEngine]</code>, change <code>MainMenuClass=GUI2K4.UT2K4MainMenu</code> to <code>MainMenuClass=GUI2K4.UT2K4MainMenuWS</code> for the widescreen main menu.</dd>
+            <dt>Notes</dt>
+            <dd>On ARM64 Linux (e.g., Raspberry Pi 5), symlink or copy <code>System/Packages.md5</code> to <code>SystemARM64/Packages.md5</code> if needed. If you own the delisted Steam version, avoid verifying game files after patching or Steam will overwrite the OldUnreal files.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <!--
+      ENTRY TEMPLATE (copy & paste inside <div class="entries"> of either section):
+
+      <article class="game-entry" id="game-slug" data-entry data-cats="crash graphics">
+        <div class="entry-head">
+          <h3>Game or Issue Title</h3>
+          <div class="tags">
+            <span class="tag store">Steam</span>
+            <span class="tag crash">Startup Crash</span>
+          </div>
+        </div>
+        <div class="issue-block">
+          <h4>Short issue title</h4>
+          <dl class="kv-list">
+            <dt>Symptom</dt>
+            <dd>What happens or exact error message.</dd>
+            <dt>Fix</dt>
+            <dd>Step-by-step workaround or required patch.</dd>
+            <dt>Notes</dt>
+            <dd>Optional version/OS details.</dd>
+          </dl>
+        </div>
+      </article>
+      -->
+    </div>
+    <div class="empty-state" data-empty>No matching games in this section.</div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const pills = Array.from(document.querySelectorAll(".pill[data-filter]"));
+  const searchInput = document.getElementById("search");
+  const sections = Array.from(document.querySelectorAll("section[data-section]"));
+  const entries = Array.from(document.querySelectorAll("article[data-entry]"));
+  const toc = document.getElementById("toc");
+  const countEl = document.getElementById("result-count");
+
+  let activeFilter = "all";
+
+  // Append quick-jump TOC links for each entry after the section links
+  entries.forEach((entry) => {
+    const heading = entry.querySelector("h3");
+    if (!heading || !entry.id) return;
+    const link = document.createElement("a");
+    link.href = `#${entry.id}`;
+    link.textContent = heading.textContent;
+    toc.appendChild(link);
+  });
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    entries.forEach((entry) => {
+      const cats = (entry.dataset.cats || "").split(/\s+/);
+      const matchesCat = activeFilter === "all" || cats.includes(activeFilter);
+      const matchesQuery = !q || entry.textContent.toLowerCase().includes(q);
+      const show = matchesCat && matchesQuery;
+      entry.classList.toggle("hidden-entry", !show);
+      if (show) visible += 1;
+    });
+
+    sections.forEach((section) => {
+      const sectionEntries = Array.from(section.querySelectorAll("article[data-entry]"));
+      const anyVisible = sectionEntries.some((e) => !e.classList.contains("hidden-entry"));
+      const empty = section.querySelector("[data-empty]");
+      if (empty) {
+        empty.style.display = anyVisible ? "none" : "block";
+      }
+    });
+
+    const label = entries.length === 1 ? "entry" : "entries";
+    countEl.textContent = `Showing ${visible} of ${entries.length} ${label}`;
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeFilter = pill.dataset.filter;
+      pills.forEach((p) => p.classList.toggle("active", p === pill));
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+  applyFilters();
+})();
+</script>
+</body>
+</html>
