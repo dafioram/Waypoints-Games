@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dead Space 3 Gun Crafting Guide — Waypoints Games</title>
+<link rel="stylesheet" href="../../assets/page.css" />
+<script type="application/json" id="page-meta">
+{
+  "title": "Dead Space 3 Gun Crafting Guide",
+  "description": "Community-tested Dead Space 3 weapon crafting reference covering top meta builds, tool-and-tip recipes, MK-II vs. MK-V overclocked parts, Ration Seal farming, and upgrade circuit unlocks.",
+  "tags": ["dead-space", "reference", "weapons"],
+  "date": "2026-12-08"
+}
+</script>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-alt: #eef2f7;
+    --text: #161d27;
+    --muted: #4f5e70;
+    --border: #d4dde8;
+    --accent: #0b6fa4;
+    --accent-soft: #e8f4fb;
+    --gold: #b45309;
+    --gold-bg: #fff7e6;
+    --gold-border: #d97706;
+    --mk2: #15803d;
+    --mk2-bg: #ecfdf3;
+    --mk5: #1d4ed8;
+    --mk5-bg: #eff6ff;
+    --code-bg: #e9eff6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e131a;
+      --surface: #151c26;
+      --surface-alt: #1c2633;
+      --text: #e5edf7;
+      --muted: #98a7ba;
+      --border: #2a3748;
+      --accent: #38bdf8;
+      --accent-soft: #122838;
+      --gold: #fbbf24;
+      --gold-bg: #292011;
+      --gold-border: #d97706;
+      --mk2: #4ade80;
+      --mk2-bg: #12291c;
+      --mk5: #60a5fa;
+      --mk5-bg: #13223b;
+      --code-bg: #202c3b;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+    line-height: 1.2;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .toc-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .toc ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.25rem 1.25rem;
+  }
+
+  .toc a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .toc a:hover { text-decoration: underline; }
+
+  section {
+    margin-bottom: 2.6rem;
+  }
+
+  h2 {
+    margin: 0 0 0.9rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 1.38rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  h3 {
+    margin: 1.25rem 0 0.45rem;
+    font-size: 1.1rem;
+  }
+
+  p { margin: 0 0 0.9rem; }
+
+  ul, ol { margin: 0 0 0.9rem; padding-left: 1.3rem; }
+  li { margin-bottom: 0.45rem; }
+
+  a { color: var(--accent); }
+
+  code {
+    background: var(--code-bg);
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+
+  .badge-meta { background: var(--accent-soft); color: var(--accent); }
+  .badge-mk2 { background: var(--mk2-bg); color: var(--mk2); }
+  .badge-mk5 { background: var(--mk5-bg); color: var(--mk5); }
+  .badge-warn { background: var(--gold-bg); color: var(--gold); }
+
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.95rem 1.15rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .callout-warn {
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-left: 5px solid var(--gold-border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.95rem 1.15rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .callout strong, .callout-warn strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .build-grid {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .build-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.15rem 1.3rem;
+  }
+
+  .build-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.65rem;
+  }
+
+  .build-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.45rem 1.25rem;
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 0.75rem 0.95rem;
+    margin: 0.65rem 0 0.85rem;
+    font-size: 0.93rem;
+  }
+
+  .spec-item strong {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    display: block;
+  }
+
+  .build-why {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--muted);
+  }
+
+  .build-why strong { color: var(--text); }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    margin: 0.75rem 0 1.1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .mini-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+  }
+
+  .mini-card h3 {
+    margin-top: 0;
+  }
+
+  @media print {
+    .kb-topbar, .toc { display: none; }
+    body { background: #ffffff; color: #000000; }
+    .build-card, .table-wrap, .mini-card, .callout, .callout-warn { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="kb-topbar" href="../../index.html">← Waypoints Games</a>
+
+<main>
+  <header>
+    <h1>Dead Space 3 Gun Crafting Guide</h1>
+    <p class="lead">
+      A practical reference for building the strongest custom weapons in Dead Space 3—covering the hidden Bench mechanics, community-favorite meta builds, Tool + Tip recipes, when key parts unlock, and how to farm MK-V overclocked parts without spending real money.
+    </p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-title">On This Page</p>
+    <ul>
+      <li><a href="#rules">Hidden Crafting Rules &amp; Frames</a></li>
+      <li><a href="#builds">Top Meta Weapon Builds</a></li>
+      <li><a href="#recipes">Tool + Tip Recipe Lookup</a></li>
+      <li><a href="#mk-parts">MK-II vs. MK-V Parts &amp; Ration Seals</a></li>
+      <li><a href="#progression">When &amp; Where to Get Key Parts</a></li>
+      <li><a href="#circuits">Upgrade Circuits (+3/+2 &amp; +3/+3)</a></li>
+    </ul>
+  </nav>
+
+  <section id="rules">
+    <h2>Hidden Crafting Rules &amp; Frame Bonuses</h2>
+    <p>
+      Before spending Tungsten on slots, keep these mechanics in mind—they make a bigger difference than raw weapon choice:
+    </p>
+    <ul>
+      <li>
+        <strong>Upper Tool sets the reload speed:</strong> Every crafted gun inherits the base reload speed of its <strong>Upper Tool</strong>. Put fast-reloading cores (<code>Plasma Core</code>, <code>Military Engine</code>, <code>Telemetry Spike</code>) on Top and slower tools on the Bottom. Flipping them gives you a noticeably faster reload with zero downside.
+      </li>
+      <li>
+        <strong>Best Frames to invest in:</strong>
+        <ul>
+          <li><strong>Heavy S.C.A.F. Frame:</strong> Built-in <code>+3 DMG</code> applied to <em>both</em> upper and lower tools—the gold standard for endgame DPS.</li>
+          <li><strong>Heavy Elite / Compact Elite Frame:</strong> All 8 circuit slots come pre-unlocked (saves Tungsten). MK-II and MK-V Elite frames also add a built-in Reload bonus.</li>
+          <li><strong>EarthGov Compact Frame:</strong> Built-in <code>+3 SPD</code> (great for fast Plasma Cutters).</li>
+          <li><strong>Hammond's Heavy Frame (<code>+3 CLP</code>) &amp; Weller's Compact Frame (<code>+4 RLD</code>):</strong> Strong single-stat frames, but they only support an Upper Tool.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Attachments that define the meta:</strong>
+        <ul>
+          <li><strong>Stasis Coating:</strong> Every shot applies a brief Stasis slow. On Hard and Impossible, this turns Necromorph rushers into easy targets.</li>
+          <li><strong>Safety Guard:</strong> Eliminates all self-damage from your own explosives—mandatory for Rocket Launchers and Grenade Launchers.</li>
+          <li><strong>Flame Glaze vs. Acid Bath:</strong> <code>Acid Bath</code> deals damage-over-time (note: Pukers are immune), while <code>Flame Glaze</code> is often preferred on high-DPS endgame guns because enemies die too fast for Acid's full DoT to tick.</li>
+          <li><strong>Ammo Box:</strong> Automatically reloads your clip when empty (huge quality-of-life on high-fire-rate guns).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="callout-warn">
+      <strong>Pure Survival Mode Note</strong>
+      In Pure Survival mode, all weapon part pickups in the world are replaced with raw resources. You will not find parts like the Diffraction Torus lying in the environment—you must craft them directly at the Bench using collected resources.
+    </div>
+  </section>
+
+  <section id="builds">
+    <h2>Top Meta Weapon Builds</h2>
+    <p>
+      These are the most widely recommended community builds (including r/DeadSpace favorites) for Hard, Impossible, and Hardcore runs.
+    </p>
+
+    <div class="build-grid">
+      <article class="build-card">
+        <div class="build-head">
+          <h3>1. The Crowd Controller (Chain Gun + Force Gun)</h3>
+          <span class="badge badge-meta">Best All-Around</span>
+        </div>
+        <div class="spec-list">
+          <div class="spec-item"><strong>Frame</strong>Heavy S.C.A.F. or Heavy Elite</div>
+          <div class="spec-item"><strong>Upper Tool + Tip</strong>Telemetry Spike + Diffraction Torus (Chain Gun)</div>
+          <div class="spec-item"><strong>Lower Tool + Tip</strong>Plasma Core + Default Tip (Force Gun)</div>
+          <div class="spec-item"><strong>Attachments</strong>Stasis Coating + Ammo Box (or Stasis Amplifier)</div>
+          <div class="spec-item"><strong>Circuit Focus</strong>Upper: DMG / SPD / CLP &bull; Lower: RLD / SPD</div>
+        </div>
+        <p class="build-why">
+          <strong>Why it dominates:</strong> Essentially an upgraded custom version of the <em>Pitch Black 392</em> blueprint. The Chain Gun has massive clip size and shreds limbs at mid-range while Stasis Coating freezes everything it touches. If anything closes the distance, one tap of the lower Force Gun blasts the entire room backward.
+        </p>
+      </article>
+
+      <article class="build-card">
+        <div class="build-head">
+          <h3>2. The Point-Blank Nuke (Rocket Launcher + Force Gun / Shotgun)</h3>
+          <span class="badge badge-meta">Room Clearer</span>
+        </div>
+        <div class="spec-list">
+          <div class="spec-item"><strong>Frame</strong>Heavy S.C.A.F. or Heavy Elite</div>
+          <div class="spec-item"><strong>Upper Tool + Tip</strong>Survey Charge + Directed Suspension Field (Rocket Launcher)</div>
+          <div class="spec-item"><strong>Lower Tool + Tip</strong>Plasma Core + Default (Force Gun) <em>or</em> Military Engine + Conic Dispersal (Shotgun)</div>
+          <div class="spec-item"><strong>Attachments</strong>Safety Guard (mandatory) + Explosion Amplifier (or Stasis Coating)</div>
+          <div class="spec-item"><strong>Circuit Focus</strong>Upper: DMG / RLD / CLP* &bull; Lower: DMG / SPD</div>
+        </div>
+        <p class="build-why">
+          <strong>Why it dominates:</strong> With <code>Safety Guard</code> equipped, you take zero splash damage—you can fire rockets directly at your own feet when swarmed by Feeders, Leapers, or Stalkers. <em>*Clip breakpoint:</em> Rocket Launcher starts at 1 round; <code>+1 CLP</code> grants a 2nd round, and <code>+8 CLP</code> grants a 3rd (max 4).
+        </p>
+      </article>
+
+      <article class="build-card">
+        <div class="build-head">
+          <h3>3. The Precision One-Shotter (Seeker Rifle or Chain Lightning + Force Gun)</h3>
+          <span class="badge badge-meta">High Single-Target DPS</span>
+        </div>
+        <div class="spec-list">
+          <div class="spec-item"><strong>Frame</strong>Heavy S.C.A.F. Frame</div>
+          <div class="spec-item"><strong>Upper Tool + Tip</strong>Military Engine + Precision Tip (Seeker Rifle) <em>or</em> Tesla Core + Diffraction Torus (Chain Lightning)</div>
+          <div class="spec-item"><strong>Lower Tool + Tip</strong>Plasma Core + Default Tip (Force Gun) <em>or</em> Hydraulic Engine + Conic Dispersal</div>
+          <div class="spec-item"><strong>Attachments</strong>Damage Support + Ammo Box (or Stasis Coating / Flame Glaze)</div>
+          <div class="spec-item"><strong>Circuit Focus</strong>Upper: 3&times; DMG+SPD, 1&times; SPD+CLP &bull; Lower: 4&times; SPD+RLD</div>
+        </div>
+        <p class="build-why">
+          <strong>Why it dominates:</strong> A fully upgraded Seeker Rifle one-shots most standard Necromorphs even on Impossible. Prefer multi-target utility? Swap the upper tool to a <strong>Chain Lightning Gun</strong>—it hits nearly as hard, stays pinpoint accurate, and arcs to up to 3 nearby enemies.
+        </p>
+      </article>
+
+      <article class="build-card">
+        <div class="build-head">
+          <h3>4. The Early-to-Mid Workhorse (Galvanizer or Bullpup + Shotgun / Detonator)</h3>
+          <span class="badge badge-meta">Campaign Carry</span>
+        </div>
+        <div class="spec-list">
+          <div class="spec-item"><strong>Frame</strong>Heavy Standard &rarr; Heavy S.C.A.F. Frame</div>
+          <div class="spec-item"><strong>Upper Tool + Tip</strong>Military Engine + Directed Suspension Field (Galvanizer) <em>or</em> Rail Accelerator (Bullpup)</div>
+          <div class="spec-item"><strong>Lower Tool + Tip</strong>Military Engine + Conic Dispersal (Shotgun) <em>or</em> Survey Charge + Directed Ejection Field (Detonator)</div>
+          <div class="spec-item"><strong>Attachments</strong>Stasis Coating + Flame Glaze (or Ammo Support)</div>
+          <div class="spec-item"><strong>Circuit Focus</strong>Upper: DMG / SPD &bull; Lower: DMG / RLD</div>
+        </div>
+        <p class="build-why">
+          <strong>Why it dominates:</strong> Reliable from Chapter 4 through the credits. The Galvanizer's tight burst fire is ammo-efficient and accurate at long range, while the underbarrel Shotgun knocks down charging Slashers. Swapping the lower tool to Detonator Mines lets you lay traps or fire them like impact grenades.
+        </p>
+      </article>
+
+      <article class="build-card">
+        <div class="build-head">
+          <h3>5. Double Plasma Cutter (Fast-Reload Classic)</h3>
+          <span class="badge badge-meta">Compact / Utility</span>
+        </div>
+        <div class="spec-list">
+          <div class="spec-item"><strong>Frame</strong>EarthGov Compact (+3 SPD) or Compact Elite</div>
+          <div class="spec-item"><strong>Upper Tool + Tip</strong>Plasma Core + Default Tip (or Compact Conic Dispersal)</div>
+          <div class="spec-item"><strong>Lower Tool + Tip</strong>Plasma Core + Default Tip (or Rotator Cuff Module)</div>
+          <div class="spec-item"><strong>Attachments</strong>Stasis Coating + Stasis Amplifier (or Flame Glaze)</div>
+          <div class="spec-item"><strong>Circuit Focus</strong>DMG / SPD / CLP</div>
+        </div>
+        <p class="build-why">
+          <strong>Why it works:</strong> The Plasma Cutter has the fastest base reload in the game. Skipping the Rotator Cuff in favor of a second Plasma Core doubles your effective clip before reloading. <em>Bonus:</em> Having a Dead Space 2 save file unlocks the <strong>Planet Cracker Plasma Cutter</strong> with improved stats at the first Bench.
+        </p>
+      </article>
+    </div>
+
+    <div class="callout">
+      <strong>Endgame Secret Weapon: The Devil Horns</strong>
+      Complete the main campaign once, then beat <strong>Classic Mode</strong> on New Game+ to unlock the <strong>Devil Horns</strong> foam-finger weapon. It is modifiable at the Bench and deletes anything you point it at.
+    </div>
+  </section>
+
+  <section id="recipes">
+    <h2>Tool + Tip Recipe Lookup (Heavy Frame)</h2>
+    <p>
+      Because Dead Space 3 names tips generically rather than by the gun they create, use this quick matrix when assembling at the Bench:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Core Tool</th>
+            <th>Tip</th>
+            <th>Resulting Weapon</th>
+            <th>Role / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Telemetry Spike</code></td>
+            <td><code>Diffraction Torus</code></td>
+            <td><strong>Chain Gun</strong></td>
+            <td>High-capacity full-auto shredder; top-tier with Stasis Coating</td>
+          </tr>
+          <tr>
+            <td><code>Telemetry Spike</code></td>
+            <td><code>Default Tip</code></td>
+            <td><strong>Javelin Gun</strong></td>
+            <td>Pairs with Electrocution or Explosive Module on the lower slot</td>
+          </tr>
+          <tr>
+            <td><code>Survey Charge</code></td>
+            <td><code>Directed Suspension Field</code></td>
+            <td><strong>Rocket Launcher</strong></td>
+            <td>Massive burst damage; always pair with Safety Guard</td>
+          </tr>
+          <tr>
+            <td><code>Survey Charge</code></td>
+            <td><code>Default Tip</code></td>
+            <td><strong>Grenade Launcher</strong></td>
+            <td>Arcing explosive rounds; cheaper early alternative to rockets</td>
+          </tr>
+          <tr>
+            <td><code>Survey Charge</code></td>
+            <td><code>Directed Ejection Field</code></td>
+            <td><strong>Detonator Mines</strong></td>
+            <td>Trip mines (Dead Space 2 style); great for Stalker arenas</td>
+          </tr>
+          <tr>
+            <td><code>Survey Charge</code></td>
+            <td><code>Diffraction Torus</code></td>
+            <td><strong>Incendiary Grenade</strong></td>
+            <td>Rolls/tracks toward nearby enemies on a miss</td>
+          </tr>
+          <tr>
+            <td><code>Military Engine</code></td>
+            <td><code>Directed Suspension Field</code></td>
+            <td><strong>Galvanizer</strong></td>
+            <td>Accurate 3–4 round burst rifle; excellent ammo economy</td>
+          </tr>
+          <tr>
+            <td><code>Military Engine</code></td>
+            <td><code>Rail Accelerator</code></td>
+            <td><strong>Bullpup Rifle</strong></td>
+            <td>Accurate full-auto rifle; slightly slower reload than Assault Rifle</td>
+          </tr>
+          <tr>
+            <td><code>Military Engine</code></td>
+            <td><code>Precision Tip</code></td>
+            <td><strong>Seeker Rifle</strong></td>
+            <td>High-damage sniper; one-shots most enemies when upgraded</td>
+          </tr>
+          <tr>
+            <td><code>Military Engine</code></td>
+            <td><code>Conic Dispersal</code></td>
+            <td><strong>Shotgun</strong></td>
+            <td>Heavy knockback; strong underbarrel backup weapon</td>
+          </tr>
+          <tr>
+            <td><code>Plasma Core</code></td>
+            <td><code>Default Tip</code></td>
+            <td><strong>Force Gun</strong></td>
+            <td>Best defensive knockback tool in the game</td>
+          </tr>
+          <tr>
+            <td><code>Plasma Core</code></td>
+            <td><code>Precision Tip</code> (Upper)</td>
+            <td><strong>Contact Beam</strong></td>
+            <td>Charged kinetic beam; melts bosses and heavy Necromorphs</td>
+          </tr>
+          <tr>
+            <td><code>Plasma Core</code></td>
+            <td><code>Diffraction Torus</code> (Lower)</td>
+            <td><strong>Ground Diffractor</strong></td>
+            <td>360&deg; ground slam knockback (DS2 Contact Beam alt-fire)</td>
+          </tr>
+          <tr>
+            <td><code>Tesla Core</code></td>
+            <td><code>Diffraction Torus</code></td>
+            <td><strong>Chain Lightning Gun</strong></td>
+            <td>Electric arc jumps to 3 nearby targets; powerhouse when upgraded</td>
+          </tr>
+          <tr>
+            <td><code>Tesla Core</code></td>
+            <td><code>Directed Suspension Field</code></td>
+            <td><strong>Anchored Bolas</strong></td>
+            <td>Sticks to floors/walls as a high-damage electric trap</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mk-parts">
+    <h2>MK-II vs. MK-V Overclocked Parts &amp; Ration Seals</h2>
+    <p>
+      Overclocked parts behave identically to their standard versions, except they come with permanent built-in stat bonuses that stack on top of your Upgrade Circuits.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Part Category</th>
+            <th><span class="badge badge-mk2">MK-II (Green / Chrome)</span></th>
+            <th><span class="badge badge-mk5">MK-V (Blue / Gold)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Frames</strong></td>
+            <td><code>+2 RLD</code></td>
+            <td><code>+3 RLD</code></td>
+          </tr>
+          <tr>
+            <td><strong>Tool Tips</strong></td>
+            <td><code>+2 SPD</code> (Rate of Fire)</td>
+            <td><code>+3 SPD</code> (Rate of Fire)</td>
+          </tr>
+          <tr>
+            <td><strong>Attachments</strong></td>
+            <td><code>+2 CLP</code> (Clip Size)</td>
+            <td><code>+3 CLP</code> (Clip Size)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h3>Unlocking MK-II Sets (Milestones)</h3>
+        <p>MK-II sets are earned permanently through campaign completionism:</p>
+        <ul>
+          <li><strong>MK-II Frame Set:</strong> Complete all optional missions (including co-op).</li>
+          <li><strong>MK-II Tip Set:</strong> Collect all Artifacts.</li>
+          <li><strong>MK-II Module Set:</strong> Collect all Logs.</li>
+          <li><strong>MK-II Attachment Set:</strong> Collect all Upgrade Circuits.</li>
+        </ul>
+      </div>
+
+      <div class="mini-card">
+        <h3>Farming MK-V Parts (Ration Seals)</h3>
+        <p>MK-V parts drop exclusively from Resource Packs bought with <strong>Ration Seals</strong>—you never need to spend real money:</p>
+        <ul>
+          <li><strong>Deploy Scavenger Bots constantly:</strong> You don't even have to wait for a glowing deposit; dropping all 3 bots anywhere still brings back Ration Seals every ~10 minutes.</li>
+          <li><strong>Buy the 30-Seal Pack, NOT the 60-Seal Pack:</strong> Two <strong>Ultra Packs</strong> (60 seals total) give <strong>2 guaranteed MK-V parts + two 50% bonus rolls</strong> (2–4 parts). One <strong>Epic Pack</strong> (60 seals) gives the same resources but only <strong>2 guaranteed + one 50% roll</strong> (2–3 parts).</li>
+          <li><strong>Reroll bad RNG:</strong> If a pack doesn't drop the MK-V part you want, reload your last checkpoint (or test/roll via the Weapon Crafting Arena) to try again.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout-warn">
+      <strong>PC Platform Caveat: Steam vs. EA App</strong>
+      On the <strong>Steam</strong> version of Dead Space 3, the in-game Downloadable Content / Ration Seal pack redemption menu is often unavailable. Players on PC who want to spend Ration Seals for MK-V parts generally have to launch the game through the <strong>EA App</strong> (or play on Xbox).
+    </div>
+  </section>
+
+  <section id="progression">
+    <h2>When &amp; Where to Get Key Parts</h2>
+    <p>
+      You don't have to wait until the end of the game to assemble a strong loadout. Here is the rough progression timeline for the most important crafting milestones:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Stage / Chapter</th>
+            <th>Key Pickups &amp; Milestones</th>
+            <th>What to Build</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Early Game</strong><br />(Chapters 3–5)</td>
+            <td>
+              <strong>Ch. 3:</strong> Heavy Standard Frame (right after entering the Roanoke airlock).<br />
+              <strong>Ch. 4:</strong> <code>Diffraction Torus</code> (inside the leftmost breakable window outside the Roanoke) &amp; <code>Telemetry Spike</code> (Coring Platform area).<br />
+              <strong>Ch. 5:</strong> <strong>Scavenger Bot #1</strong> (story pickup, impossible to miss).
+            </td>
+            <td>Assemble your first <strong>Chain Gun</strong> or <strong>Galvanizer</strong> on a Heavy Standard Frame, and start running Scavenger Bot #1 immediately for Ration Seals.</td>
+          </tr>
+          <tr>
+            <td><strong>Mid Game</strong><br />(Chapters 6–11)</td>
+            <td>
+              <strong>Ch. 8:</strong> <strong>Scavenger Bot #2</strong> (along the main snow path).<br />
+              Unlocking <code>Survey Charge</code>, <code>Tesla Core</code>, <code>Safety Guard</code>, and <code>Heavy S.C.A.F. Frame</code> / Elite Frames as you clear Tau Volantis optional missions and side rooms.
+            </td>
+            <td>Upgrade to a <strong>Heavy S.C.A.F. Frame</strong>, pair your primary with a <strong>Force Gun</strong> or <strong>Shotgun</strong>, or build the <strong>Safety Guard Rocket Launcher</strong> once you have Survey Charge + Directed Suspension Field.</td>
+          </tr>
+          <tr>
+            <td><strong>Late Game</strong><br />(Chapters 13–14+)</td>
+            <td>
+              <strong>Ch. 13:</strong> <strong>Scavenger Bot #3</strong> (off the beaten path—worth grabbing to triple your Ration Seal income).<br />
+              <strong>Ch. 14:</strong> <code>Stasis Coating</code> and <code>Acid Bath</code> become available in the Research/Biology/Geology wing.
+            </td>
+            <td>Slot <strong>Stasis Coating</strong> onto your Chain Gun / Force Gun and finish unlocking all 8 circuit slots for the final gauntlet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="circuits">
+    <h2>Upgrade Circuits (+3/+2 &amp; +3/+3 Unlocks)</h2>
+    <p>
+      Standard <code>+1</code>, <code>+2</code>, and single-stat <code>+3</code> circuits can be found or crafted during a normal playthrough. However, the strongest dual-stat circuits are <strong>unlock-exclusive</strong>:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Circuit Tier</th>
+            <th>How to Unlock</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><code>+3 / +2</code> Circuits</strong><br />(Dual-Stat Sets)</td>
+            <td>Unlocked by completing individual collectible categories—EarthGov, Unitology, S.C.A.F., and Alien Artifacts; Text Logs; Audio Logs; Weapon Parts; and Blueprints. <em>(Solo-collectible sets still unlock their respective circuit sets.)</em></td>
+          </tr>
+          <tr>
+            <td><strong><code>+3 / +3</code> Circuits</strong><br />(Max-Stat Sets)</td>
+            <td>
+              Unlocked by beating the campaign on each difficulty (without changing difficulty mid-run):<br />
+              &bull; <strong>Casual:</strong> <code>+3 CLP</code> set<br />
+              &bull; <strong>Normal:</strong> <code>+3 RLD</code> set<br />
+              &bull; <strong>Hard:</strong> <code>+3 SPD</code> set<br />
+              &bull; <strong>Impossible:</strong> <code>+3 DMG</code> set <em>(beating Impossible once unlocks all four <code>+3/+3</code> sets at once)</em>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
