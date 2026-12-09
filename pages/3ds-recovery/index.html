@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nintendo 3DS Recovery Guide (Luma3DS) — Waypoints Games</title>
+<link rel="stylesheet" href="../../assets/page.css" />
+<script type="application/json" id="page-meta">
+{
+  "title": "Nintendo 3DS Recovery Guide (Luma3DS)",
+  "description": "Troubleshooting and recovery reference for a modded Nintendo 3DS running Luma3DS and boot9strap, covering SD card failures, FAT32 formatting, restoring backups, and SysNAND recovery.",
+  "tags": ["nintendo-3ds", "reference", "homebrew"],
+  "date": "2026-12-07"
+}
+</script>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --surface-alt: #f0f3f7;
+    --text: #1a202c;
+    --muted: #526071;
+    --border: #d8e0ea;
+    --accent: #c81e3a;
+    --accent-soft: #fdf2f4;
+    --warn-bg: #fff6e6;
+    --warn-border: #d97706;
+    --warn-text: #78350f;
+    --code-bg: #edf1f6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11161d;
+      --surface: #181f29;
+      --surface-alt: #202936;
+      --text: #e6edf5;
+      --muted: #9aa7b8;
+      --border: #2c3849;
+      --accent: #f0526b;
+      --accent-soft: #2a1820;
+      --warn-bg: #2a2112;
+      --warn-border: #f59e0b;
+      --warn-text: #fde68a;
+      --code-bg: #232d3b;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.65rem, 3.5vw, 2.2rem);
+    line-height: 1.2;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .toc-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .toc ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.25rem 1.25rem;
+  }
+
+  .toc a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .toc a:hover { text-decoration: underline; }
+
+  section {
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    margin: 0 0 0.9rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 1.35rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 1.08rem;
+  }
+
+  p { margin: 0 0 0.9rem; }
+
+  a { color: var(--accent); }
+
+  code {
+    background: var(--code-bg);
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+
+  kbd {
+    display: inline-block;
+    padding: 0.1rem 0.42rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    font-weight: 600;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step-counter;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .step-card {
+    counter-increment: step-counter;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .step-header::before {
+    content: counter(step-counter);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+  }
+
+  .step-header h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .step-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--surface-alt);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .verify {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+
+  .verify strong { color: var(--text); }
+
+  .callout-warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-left: 5px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 8px;
+    padding: 0.95rem 1.1rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .callout-warn strong {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .combo-list, .gotcha-list {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .combo-list li, .gotcha-list li {
+    margin-bottom: 0.65rem;
+  }
+
+  .sysnand-steps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem 1.1rem 2.25rem;
+    margin: 0 0 0.85rem;
+  }
+
+  .sysnand-steps li {
+    margin-bottom: 0.55rem;
+  }
+
+  .sysnand-steps li:last-child { margin-bottom: 0; }
+
+  @media print {
+    .kb-topbar, .toc { display: none; }
+    body { background: #ffffff; color: #000000; }
+    .step-card, .table-wrap, .sysnand-steps { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="kb-topbar" href="../../index.html">← Waypoints Games</a>
+
+<main>
+  <header>
+    <h1>Nintendo 3DS Recovery Guide (Luma3DS)</h1>
+    <p class="lead">
+      Because <code>boot9strap</code> is installed on the 3DS's internal NAND rather than the SD card, a corrupted or dead SD card will not brick or unmod your console. Restoring to a new card is mostly a matter of proper FAT32 formatting and putting your backed-up directory structure back in place.
+    </p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-title">On This Page</p>
+    <ul>
+      <li><a href="#diagnosis">Quick Symptom Diagnosis</a></li>
+      <li><a href="#sd-restore">Restoring to a New SD Card</a></li>
+      <li><a href="#button-combos">Recovery Button Combos</a></li>
+      <li><a href="#sysnand-restore">Emergency SysNAND Restore</a></li>
+      <li><a href="#gotchas">Common Post-Restore Gotchas</a></li>
+    </ul>
+  </nav>
+
+  <section id="diagnosis">
+    <h2>Quick Symptom Diagnosis</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symptom on Boot</th>
+            <th>Likely Cause</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Blue LED turns on, then immediately off</strong> (no pop)</td>
+            <td>Missing or unreadable <code>boot.firm</code> on both SD and internal CTRNAND</td>
+            <td>Copy fresh <code>boot.firm</code> to SD root (<a href="#step-4">Step 4</a>)</td>
+          </tr>
+          <tr>
+            <td><strong>Boots to HOME Menu, but all games/apps are gone</strong></td>
+            <td>SD card isn't FAT32, is failing, or <code>Nintendo 3DS</code> folder is nested wrong</td>
+            <td>Reformat to FAT32 and verify folder layout (<a href="#step-2">Steps 2–3</a>)</td>
+          </tr>
+          <tr>
+            <td><strong>Boots into Luma config, says "Booted from CTRNAND"</strong></td>
+            <td>3DS cannot read the SD card (bad format, lock switch on, or dead card)</td>
+            <td>Check physical lock switch, reformat card, or replace card</td>
+          </tr>
+          <tr>
+            <td><strong>ARM11 / ARM9 crash screen on boot</strong></td>
+            <td>Outdated Luma3DS after a firmware update, or corrupt game/theme data</td>
+            <td>Overwrite <code>boot.firm</code> with the latest Luma3DS release</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sd-restore">
+    <h2>Restoring to a New SD Card</h2>
+    <ol class="steps">
+      <li class="step-card" id="step-1">
+        <div class="step-header">
+          <h3>Test the replacement SD card</h3>
+          <span class="step-note">Prevents silent save corruption from fake or failing flash</span>
+        </div>
+        <p>
+          Before copying anything, run a full write-and-verify test on the empty card using <strong>H2testw</strong> (Windows) or <strong>F3</strong> (<code>f3write</code> / <code>f3read</code> on Linux).
+        </p>
+        <p class="verify">
+          <strong>Verify:</strong> The tool finishes with zero errors and reports the full advertised capacity. Delete the generated test files afterward.
+        </p>
+      </li>
+
+      <li class="step-card" id="step-2">
+        <div class="step-header">
+          <h3>Format the SD card to FAT32 (MBR)</h3>
+          <span class="step-note">Windows built-in formatter will not format cards over 32GB to FAT32</span>
+        </div>
+        <p>
+          The 3DS only reads <strong>FAT32</strong> with an <strong>MBR</strong> partition table. Use <strong>guiformat</strong> (Windows) or <strong>GParted</strong> / <code>mkfs.vfat</code> (Linux) with these exact allocation unit (cluster) sizes:
+        </p>
+        <ul>
+          <li><strong>64GB or smaller:</strong> <code>32768</code> (32 KB clusters)</li>
+          <li><strong>128GB:</strong> <code>65536</code> (64 KB clusters) — prevents slow HOME Menu loading and GBA VC screen misalignment</li>
+          <li><strong>256GB+:</strong> Technically works with 64 KB clusters, but not recommended due to heavy UI lag and indexing issues</li>
+        </ul>
+        <p>
+          <em>Tip:</em> If you don't want to deal with PC formatting tools, you can format the card directly inside GodMode9 via <strong>HOME → More... → SD format menu → No EmuNAND → Auto</strong>.
+        </p>
+        <p class="verify">
+          <strong>Verify:</strong> Check the drive's properties in your OS to confirm the filesystem reads <strong>FAT32</strong> and shows a single partition with the full capacity.
+        </p>
+      </li>
+
+      <li class="step-card" id="step-3">
+        <div class="step-header">
+          <h3>Copy your backed-up files to the SD root</h3>
+        </div>
+        <p>
+          Enable hidden files in your file manager, then copy your backed-up folders and files directly to the <strong>root</strong> of the newly formatted SD card (not inside a subfolder).
+        </p>
+        <p>At minimum, your SD root should contain:</p>
+        <ul>
+          <li><code>boot.firm</code> and <code>boot.3dsx</code> (Luma3DS + Homebrew Launcher)</li>
+          <li><code>Nintendo 3DS/</code> (all installed games, updates, DLC, and encrypted saves)</li>
+          <li><code>luma/</code> (contains <code>config.ini</code> and <code>payloads/GodMode9.firm</code>)</li>
+          <li><code>3ds/</code> (homebrew <code>.3dsx</code> apps and Checkpoint decrypted save backups)</li>
+          <li><code>gm9/</code> (GodMode9 scripts and support files)</li>
+        </ul>
+        <p class="verify">
+          <strong>Verify:</strong> Open the SD card root and confirm <code>boot.firm</code> sits right next to the <code>Nintendo 3DS</code> folder—never merge two different <code>Nintendo 3DS</code> folders together.
+        </p>
+      </li>
+
+      <li class="step-card" id="step-4">
+        <div class="step-header">
+          <h3>Refresh Luma3DS and GodMode9 (if needed)</h3>
+          <span class="step-note">Skip if your backup already has current, working binaries</span>
+        </div>
+        <p>
+          If your old SD card died due to corruption or your backup is missing CFW files, download the latest <code>Luma3DS.zip</code> from GitHub and extract <code>boot.firm</code> and <code>boot.3dsx</code> to the SD root, overwriting any existing copies. If you also need GodMode9, place <code>GodMode9.firm</code> inside <code>luma/payloads/</code> and the <code>gm9/</code> folder on the SD root.
+        </p>
+        <p class="verify">
+          <strong>Verify:</strong> Confirm <code>boot.firm</code> is at the root and <code>luma/payloads/GodMode9.firm</code> exists.
+        </p>
+      </li>
+
+      <li class="step-card" id="step-5">
+        <div class="step-header">
+          <h3>Boot and confirm SD detection</h3>
+        </div>
+        <p>
+          Insert the SD card into the powered-off 3DS. Hold <kbd>SELECT</kbd> and press <kbd>Power</kbd> to open the Luma3DS configuration menu.
+        </p>
+        <p class="verify">
+          <strong>Verify:</strong> Look at the bottom of the lower screen—it should say <strong>Booted from SD via B9S</strong> (not CTRNAND). Press <kbd>START</kbd> to save and reboot into the HOME Menu, and confirm your installed games and themes load normally.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="button-combos">
+    <h2>Recovery Button Combos</h2>
+    <p>Keep these boot shortcuts handy when diagnosing issues:</p>
+    <ul class="combo-list">
+      <li><strong>Hold <kbd>SELECT</kbd> + <kbd>Power</kbd>:</strong> Opens Luma3DS Configuration (verify SD vs. CTRNAND boot, toggle game patching/external firms).</li>
+      <li><strong>Hold <kbd>START</kbd> + <kbd>Power</kbd>:</strong> Opens GodMode9 (or the Luma chainloader if you have multiple payloads in <code>luma/payloads/</code>).</li>
+      <li><strong>Hold <kbd>L</kbd> + <kbd>R</kbd> + <kbd>D-Pad Up</kbd> + <kbd>A</kbd> + <kbd>Power</kbd>:</strong> Opens Nintendo's built-in Safe Mode to force a system update if the OS itself is misbehaving.</li>
+    </ul>
+  </section>
+
+  <section id="sysnand-restore">
+    <h2>Emergency Recovery: Restoring a SysNAND Backup</h2>
+    <p>
+      Only use this if the 3DS OS itself is soft-bricked (black screen on boot even without an SD card, or persistent system crashes that fresh <code>boot.firm</code> files don't fix).
+    </p>
+
+    <div class="callout-warn" role="alert">
+      <strong>Warning: Console-Specific NAND Only</strong>
+      Never flash a SysNAND backup from a different 3DS—doing so will hard-brick the console. Plug the 3DS into a charger before starting so it cannot lose power mid-write.
+    </div>
+
+    <ol class="sysnand-steps">
+      <li>Power off the 3DS and insert the SD card into your PC.</li>
+      <li>Copy your backed-up <code>*_sysnand_*.bin</code> (and its <code>.sha</code> file, if you have it) into <code>gm9/out/</code> on the SD card.</li>
+      <li>Reinsert the SD card, then hold <kbd>START</kbd> and press <kbd>Power</kbd> to launch <strong>GodMode9</strong>.</li>
+      <li>Press <kbd>HOME</kbd> → <strong>Scripts...</strong> → <strong>GM9Megascript</strong> → <strong>Restore Options</strong> → <strong>SysNAND Restore (safe)</strong>.</li>
+      <li>Select your <code>.bin</code> backup, press <kbd>A</kbd> to unlock SysNAND (lvl3) writing, and enter the on-screen button combo. <em>(Using the <code>(safe)</code> option preserves your <code>boot9strap</code> installation.)</em></li>
+      <li>Once finished, press <kbd>A</kbd> to continue, <kbd>B</kbd> to back out, choose <strong>Exit</strong>, relock write permissions if prompted, and press <kbd>START</kbd> to reboot.</li>
+    </ol>
+
+    <p class="verify">
+      <strong>Verify:</strong> The console boots cleanly into the HOME Menu at the state captured in your NAND backup.
+    </p>
+  </section>
+
+  <section id="gotchas">
+    <h2>Common Post-Restore Gotchas</h2>
+    <ul class="gotcha-list">
+      <li>
+        <strong>Games are still missing even though the SD card is detected:</strong> Open <code>Nintendo 3DS/</code> on your PC. Inside, you should see a single 32-character hex folder (<code>ID0</code>). If you accidentally booted the 3DS with an empty card first, it may have generated a second <code>ID0</code> folder—make sure your backed-up data is in the matching <code>ID0</code> for that console. If the folder is right but titles still don't appear (usually after a NAND restore), run <strong>faketik</strong> from the Homebrew Launcher to regenerate missing tickets.
+      </li>
+      <li>
+        <strong>macOS users:</strong> If you ever copy files on a Mac, macOS drops <code>._*</code> AppleDouble and <code>.DS_Store</code> files that can trip up 3DS homebrew. Stick to Windows or Linux when managing the card, or run <code>dot_clean</code> on the SD mount before ejecting.
+      </li>
+      <li>
+        <strong>Canonical reference:</strong> For edge-case errors or brick recovery, always cross-check <a href="https://3ds.hacks.guide/restoring-updating-cfw.html" rel="noopener noreferrer">3ds.hacks.guide</a> rather than older YouTube tutorials, as payload paths and scripts change over time.
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
